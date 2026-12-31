@@ -361,7 +361,7 @@
 	position: relative;
 	flex: 1 1 400px;
 	min-width: 0;
-	height: clamp(370px, 48vw, 690px);
+	height: clamp(395px, 51vw, 736px);
 }
 
 /* Exactly as big as the picture, so the rings can be placed on the head. */
@@ -369,7 +369,7 @@
 	position: absolute;
 	left: 50%;
 	bottom: 0;
-	height: 88%;
+	height: 86%;
 	aspect-ratio: 1066 / 1280;
 	transform: translateX(-52%);
 }
@@ -379,14 +379,39 @@
 	position: absolute;
 	left: 54%;
 	top: 34%;
-	width: 116%;
+	width: 130%;
 	transform: translate(-50%, -50%);
+	/* Leaves out the part behind the shoulder and arm, where the photo is see-through. */
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 85.4% 100%, 85.4% 86%, 80.6% 80%, 73.7% 74%, 68.5% 69.4%, 59% 74%, 59% 100%, 0 100%);
 }
 
 .hero__ring {
 	fill: none;
 	stroke: var(--brass);
 	stroke-width: 1.3;
+}
+
+/* The rings turn slowly, the middle one the other way, the same as on the GitHub profile. */
+.hero__portrait .hero__ring {
+	animation: hero-ring-turn 180s linear infinite reverse;
+}
+
+.hero__portrait .hero__ring--outer,
+.hero__portrait .hero__ring--inner {
+	animation: hero-ring-turn 240s linear infinite;
+}
+
+@keyframes hero-ring-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Keep them still for people who ask their device for less movement. */
+@media (prefers-reduced-motion: reduce) {
+	.hero__portrait .hero__ring {
+		animation: none;
+	}
 }
 
 .hero__ring--outer {
