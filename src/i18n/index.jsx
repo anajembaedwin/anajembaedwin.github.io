@@ -7,7 +7,6 @@ import React, {
 	useState,
 } from "react";
 
-import { SITE } from "../data/site";
 import PRODUCTS from "../data/products";
 import INFO from "../data/user";
 
@@ -79,16 +78,12 @@ export const I18nProvider = ({ children }) => {
 
 	const value = useMemo(() => {
 		const pack = TABLE[lang];
-		const site = merge(SITE, pack.site);
+		// Each product keeps its English text unless the language has its own.
 		const products = PRODUCTS.map((product) => ({
 			...product,
 			...((pack.products || {})[product.slug] || {}),
 		}));
-		const projects = INFO.projects.map((project, i) => ({
-			...project,
-			description: (pack.projects || [])[i] || project.description,
-		}));
-		return { lang, setLang, site, ui: merge(en.ui, pack.ui), products, projects };
+		return { lang, setLang, site: { name: INFO.main.name }, ui: merge(en.ui, pack.ui), products };
 	}, [lang, setLang]);
 
 	return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

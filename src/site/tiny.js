@@ -10,8 +10,7 @@
 //
 // Nothing here touches the layout and the canvas ignores pointer events.
 
-const BARRIERS =
-	".step, .service, .work__row, .proof__item, .product-card, .game-card, .game-feature, .principles li, .testi, .contact__card, .avatar, .repo, .btn, .term, .marquee, .diagram-scroll, .ask, .skills, .village-prop, .cast-card, .hero__title, .hero__lead, .section-title, form";
+const BARRIERS = ".btn, .village-prop, .cast-card, .locked-card, .title, .game-hero h1";
 
 export const SIDES = [
 	{ id: "red", color: "#ff4d6d" },

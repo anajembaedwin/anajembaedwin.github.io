@@ -1,22 +1,22 @@
 # Edwin Anajemba
 
-Personal site of Edwin Anajemba, full-stack software engineer. I lead the product team at JointEarn and build web platforms and cloud infrastructure, from payments to Web3.
+Personal site of Edwin Anajemba, full-stack software engineer. I build products end to end, and I have a formal degree in mathematics with research in numerical computation.
 
 **Live:** https://anajembaedwin.github.io
 
 ## What is on the site
 
-- Services, experience and live products I have contributed to
-- Products I build (BeezyLabs Store, BeezyApply)
-- Selected code on GitHub
-- Small browser games
-- Contact form, in English, French, Portuguese and Spanish
+- **Home**: products I helped build, what you can hire me for, an equation you can play with, work history and a contact form
+- **About**: how I work, and education
+- **Products and code**: products of my own, and code you can search and filter
+- **Games**: Tiny Wars, Daily Bug Hunt and Deploy Rush
+- English, French, Portuguese and Spanish
 
-## Stack
+## Built with
 
-React (Create React App), React Router, react-i18next, deployed to GitHub Pages with `gh-pages`.
+React (Create React App) and React Router. It is hosted on GitHub Pages.
 
-## Run it locally
+## Run it on your computer
 
 ```
 npm install
@@ -25,21 +25,35 @@ npm start
 
 Open http://localhost:3000.
 
-## Build and deploy
+## Check it
 
 ```
-npm run build
+npm test
+```
+
+The tests open the pages, use the forms and filters, and make sure every language has every line.
+
+## Put it live
+
+1. Copy `.env.example` to `.env.local` and fill in the keys. Without the Web3Forms key, the contact form opens the visitor's email app instead of sending the message itself. Without the Supabase keys, visits are not counted.
+2. Run:
+
+```
 npm run deploy
 ```
 
-`npm run deploy` publishes the `build` folder to the `gh-pages` branch.
+This builds the site and publishes the `build` folder to the `gh-pages` branch. The live site updates a minute or two later.
 
-## Where things live
+## Where to change things
 
-- `src/data/`: site content (experience, live products, projects)
-- `src/i18n/`: translations
-- `src/pages/`: one file per page
-- `public/`: static files and games
+- **Wording**: `src/i18n/`, one file per language. Change a line in all four.
+- **Companies and links**: `src/data/work.js`
+- **Work history**: `src/data/jobs.js`. Keep it the same as LinkedIn.
+- **Own products**: `src/data/products.js`
+- **Code projects**: `src/data/repos.js`
+- **Logos**: `public/logos/`. To add one to a job, put the file there and write its name in `jobs.js`.
+- **Colours**: the top of `src/index.css`
+- **The brass pattern**: `src/site/rings.js`
 
 ## Licence
 

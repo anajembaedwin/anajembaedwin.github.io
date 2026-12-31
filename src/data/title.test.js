@@ -1,29 +1,35 @@
-// Checks that the job title is the same everywhere on the site,
-// so one page can't keep an old title when it is changed.
+// Checks that the job title is the same everywhere, so one page can't keep
+// an old title when it is changed, and that dropped wording stays out.
 import fs from "fs";
 import path from "path";
 
+import en from "../i18n/en";
+import es from "../i18n/es";
+import fr from "../i18n/fr";
+import pt from "../i18n/pt";
+
 const read = (file) => fs.readFileSync(path.join(process.cwd(), file), "utf8");
+const page = read("public/index.html");
 
-// Each file, and the title it should show in its own language.
-const expectedTitles = [
-	["src/data/site.js", "Full-stack software engineer."],
-	["src/i18n/en.js", "Full-stack software engineer and team lead."],
-	["src/i18n/es.js", "Ingeniero de software full stack."],
-	["src/i18n/fr.js", "Ingénieur logiciel full stack."],
-	["src/i18n/pt.js", "Engenheiro de software full stack."],
-	["public/index.html", "Edwin Anajemba | Full-Stack Software Engineer"],
-];
-
-test.each(expectedTitles)("%s shows the current job title", (file, title) => {
-	expect(read(file)).toContain(title);
+test.each([
+	[en, "Full-Stack Software Engineer"],
+	[es, "Ingeniero de software full stack"],
+	[fr, "Ingénieur logiciel full stack"],
+	[pt, "Engenheiro de software full stack"],
+])("the home page shows the current job title in each language", (language, title) => {
+	expect(language.ui.home.title).toBe(title);
 });
 
-test.each(expectedTitles)("%s no longer shows the old job title", (file) => {
-	expect(read(file)).not.toMatch(/software product engineer/i);
+test("the browser tab and share text show the current job title", () => {
+	expect(page).toContain("<title>Edwin Anajemba | Full-Stack Software Engineer</title>");
 });
 
-test("the share image named in the page exists", () => {
-	const image = read("public/index.html").match(/og:image" content="[^"]*\/([^/"]+)"/)[1];
+test("wording Edwin dropped does not come back", () => {
+	const everything = [page, read("README.md"), read("scripts/prerender.js"), JSON.stringify([en, es, fr, pt])].join("\n");
+	expect(everything).not.toMatch(/software product engineer|product team lead|team lead|mathematician|5\+ years/i);
+});
+
+test("the share picture named in the page exists", () => {
+	const image = page.match(/og:image" content="[^"]*\/([^/"]+)"/)[1];
 	expect(fs.existsSync(path.join(process.cwd(), "public", image))).toBe(true);
 });

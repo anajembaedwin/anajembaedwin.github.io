@@ -11,18 +11,14 @@ const Notfound = () => {
 	return (
 		<Layout>
 			<Helmet>
-				<title>{`${t.tab} | ${site.name}`}</title>
+				<title>{`${t.title} | ${site.name}`}</title>
 			</Helmet>
-			<section className="page-hero">
-				<div className="wrap">
-					<h1 className="page-hero__title">{t.title}</h1>
-					<p className="page-hero__lead">{t.lead}</p>
-					<div className="hero__actions">
-						<Link className="btn btn--hot" to="/">
-							{t.back}
-						</Link>
-					</div>
-				</div>
+			<section className="wrap page-hero page-hero--tall">
+				<h1>{t.title}</h1>
+				<p>{t.lead}</p>
+				<Link className="btn btn--hot" to="/">
+					{t.back}
+				</Link>
 			</section>
 		</Layout>
 	);

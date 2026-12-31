@@ -26,15 +26,17 @@ try {
 
 const NAME = "Edwin Anajemba";
 const pages = [
-	["about", "About", "Full-stack software engineer and team lead with 5+ years building web platforms and the cloud infrastructure behind them."],
-	["products", "Products", "Products built and in progress. Each one stands on its own."],
-	["games", "Games", "Online games by Edwin Anajemba. Tiny Wars and Daily Bug Hunt are playable, with more on the way."],
+	["about", "About", "A software engineer with a formal degree in mathematics and research in numerical computation."],
+	["products", "Products and code", "What Edwin Anajemba is building for himself, and projects whose code you can read."],
+	["games", "Games", "Small games, free to play in your browser. Three are ready, and more are coming."],
 	["games/tiny-wars", "Tiny Wars village", "The Tiny Wars village: meet the tiny people and the characters of the game."],
 	["games/tiny-wars/play", "Play Tiny Wars", "A three-minute castle battle. Pick a side and fight in the weekly war."],
 	["games/daily-bug-hunt/play", "Daily Bug Hunt", "One developer puzzle a day, the same for everyone. Find the bug with Pip's lantern."],
 	["games/deploy-rush/play", "Deploy Rush", "A free arcade racing game. Three laps, five rivals, traffic and nitro. Beat your best time."],
-	["projects", "Projects", "Selected code by Edwin Anajemba: microservices, real-time apps, auth, finance APIs, ML and smart contracts."],
-	["contact", "Contact", "Get in touch about freelance projects, product leadership or collaborations."],
+	["contact", "Contact", "Tell Edwin Anajemba what you want built, your timeline and your budget range."],
+	// Addresses from the old site. The app sends them on to the right place.
+	["projects", "Products and code", "Projects by Edwin Anajemba whose code you can read."],
+	["ai-solutions", "Services", "What you can hire Edwin Anajemba for, including payments, Web3 and AI."],
 	...products.map((p) => [`products/${p.slug}`, p.name, p.pitch]),
 ];
 

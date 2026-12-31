@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet";
 
 import Layout from "../site/Layout";
 import GameBanner from "../site/GameBanner";
-import { Pip } from "../site/Guide";
+import Pip from "../site/Pip";
 import { todays, dayKey } from "../game/bugs";
 import { useI18n } from "../i18n";
 import { trackPlay } from "../live/stats";
@@ -159,18 +159,17 @@ const BugHunt = () => {
 				<meta name="description" content={T.metaDesc} />
 			</Helmet>
 
-			<section className="page-hero">
-				<div className="wrap page-hero--split">
+			<section className="game-hero">
+				<div className="wrap game-hero__grid">
 					<div>
-						<p className="eyebrow">{T.eyebrow}</p>
-						<h1 className="page-hero__title">{T.name}</h1>
-						<p className="page-hero__lead">{T.lead}</p>
+						<h1>{T.name}</h1>
+						<p>{T.lead}</p>
 					</div>
 					<GameBanner slug="daily-bug-hunt" />
 				</div>
 			</section>
 
-			<section className="section">
+			<section className="band band--tight">
 				<div className="wrap bh" onPointerMove={onMove}>
 					<aside className="bh__pip">
 						<div className="bh__pipbox">
@@ -192,11 +191,11 @@ const BugHunt = () => {
 								<p>
 									{T.streak.replace("{n}", streak.n)} {streak.n >= 3 ? "🔥" : ""}
 								</p>
-								<div className="game-card__actions">
+								<div className="actions">
 									<button type="button" className="btn btn--hot" onClick={share}>
 										{copied ? T.copied : T.share}
 									</button>
-									<Link className="btn btn--ghost-dark" to="/games">
+									<Link className="btn btn--line" to="/games">
 										{T.moreGames}
 									</Link>
 								</div>
@@ -250,7 +249,7 @@ const BugHunt = () => {
 										</button>
 									</div>
 								) : (
-									<button type="button" className="btn btn--ghost-dark" onClick={lantern} disabled={hintsLeft < 1}>
+									<button type="button" className="btn btn--line" onClick={lantern} disabled={hintsLeft < 1}>
 										{T.lantern.replace("{n}", hintsLeft)}
 									</button>
 								)}

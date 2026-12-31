@@ -208,18 +208,17 @@ const Race = () => {
 				<meta name="description" content={T.metaDesc} />
 			</Helmet>
 
-			<section className="page-hero">
-				<div className="wrap page-hero--split">
+			<section className="game-hero">
+				<div className="wrap game-hero__grid">
 					<div>
-						<p className="eyebrow">{T.eyebrow}</p>
-						<h1 className="page-hero__title">{T.name}</h1>
-						<p className="page-hero__lead">{T.lead}</p>
+						<h1>{T.name}</h1>
+						<p>{T.lead}</p>
 					</div>
 					<GameBanner slug="deploy-rush" phoneHide />
 				</div>
 			</section>
 
-			<section className="section">
+			<section className="band band--tight">
 				<div className="wrap">
 					<div className="race">
 						<div className="race__stage">
@@ -248,14 +247,14 @@ const Race = () => {
 								<div className="race__overlay">
 									<div className="race__card">
 										<h2>{T.paused}</h2>
-										<div className="game-card__actions">
+										<div className="actions">
 											<button type="button" className="btn btn--hot" onClick={() => engine.current && engine.current.resume()}>
 												{T.resume}
 											</button>
-											<button type="button" className="btn btn--ghost-dark" onClick={start}>
+											<button type="button" className="btn btn--line" onClick={start}>
 												{T.restart}
 											</button>
-											<Link className="btn btn--ghost-dark" to="/games">
+											<Link className="btn btn--line" to="/games">
 												{T.moreGames}
 											</Link>
 										</div>
@@ -284,14 +283,14 @@ const Race = () => {
 											</ol>
 										)}
 										{levelPicker}
-										<div className="game-card__actions">
+										<div className="actions">
 											<button type="button" className="btn btn--hot" onClick={start}>
 												{T.again}
 											</button>
-											<button type="button" className="btn btn--ghost-dark" onClick={share}>
+											<button type="button" className="btn btn--line" onClick={share}>
 												{copied ? T.copied : T.share}
 											</button>
-											<Link className="btn btn--ghost-dark" to="/games">
+											<Link className="btn btn--line" to="/games">
 												{T.moreGames}
 											</Link>
 										</div>

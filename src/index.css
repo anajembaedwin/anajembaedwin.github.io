@@ -1,31 +1,23 @@
+/* Colours and basics for the whole site: charcoal, off-white and brass. */
 :root {
-	--night: #15102a;
-	--night-line: #342b5c;
-	--on-night: #e6e0ff;
-	--on-night-dim: #a99fd2;
-	--violet: #6b4cff;
-	--violet-deep: #4a30d4;
-	--violet-tint: #e9e4ff;
-	--coral: #ff5c7a;
-	--saffron: #ffb84d;
-	--mint: #3fe0b5;
-	--grad: linear-gradient(110deg, #6b4cff 0%, #ff5c7a 55%, #ffb84d 100%);
-	--grad-warm: linear-gradient(110deg, #ff7a95 0%, #ffb84d 100%);
-	--ink: #17122b;
-	--ink-2: #554e66;
-	--line: #e6ddd1;
-	--paper: #fffdf9;
-	--wash: #f6f1ea;
+	--ground: #1f1e26;
+	--band: #26252e;
+	--panel: #2b2b33;
+	--raised: #34333d;
+	--glow: #3b3b45;
+	--line: #45444f;
+	--line-strong: #77757f;
+	--text: #f4f1ec;
+	--text-soft: #cfccd3;
+	--text-quiet: #b5b2bb;
+	--brass: #d9b27c;
+	--brass-light: #ecd0a6;
+	--brass-pale: #ecd9bb;
+	--brass-dark: #a9824f;
+	--brass-deep: #6b5636;
 
-	--font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-	--font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI",
-		sans-serif;
+	--font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-
-	--maxw: 1080px;
-	--header-h: 72px;
-	--gutter: 24px;
-	--radius: 22px;
 }
 
 *,
@@ -36,7 +28,6 @@
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,37 +38,55 @@ html {
 
 body {
 	margin: 0;
-	background: var(--paper);
-	color: var(--ink);
-	font-family: var(--font-body);
-	font-size: 1rem;
-	line-height: 1.6;
+	background: var(--ground);
+	color: var(--text);
+	font-family: var(--font);
+	font-size: clamp(1.03rem, 1.6vw, 1.125rem);
+	line-height: 1.5;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2,
-h3 {
-	font-family: var(--font-display);
-	font-weight: 600;
-	margin: 0;
-}
-
+h3,
 p {
 	margin: 0;
 }
 
+h1,
+h2,
+h3 {
+	font-weight: 600;
+	line-height: 1.2;
+}
+
 a {
-	color: var(--violet-deep);
+	color: var(--brass);
+	text-underline-offset: 5px;
+}
+
+a:hover {
+	color: var(--brass-light);
 }
 
 img {
-	max-width: 100%;
 	display: block;
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+input[type="range"] {
+	accent-color: var(--brass);
 }
 
 :focus-visible {
-	outline: 3px solid var(--violet-deep);
+	outline: 3px solid var(--brass-light);
 	outline-offset: 3px;
 }

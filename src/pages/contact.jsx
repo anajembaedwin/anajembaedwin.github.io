@@ -9,83 +9,48 @@ import INFO from "../data/user";
 import GAMES from "../data/games";
 import { useI18n, fmt, fmtText } from "../i18n";
 
+// The contact form on its own page. A game can link here with
+// "/contact?topic=<game>" and the message is started for the visitor.
 const Contact = () => {
-	const { site: SITE, ui, products: PRODUCTS } = useI18n();
+	const { site, ui } = useI18n();
 	const t = ui.contactPage;
 	const [params] = useSearchParams();
-	const topic = params.get("topic");
-	const game = GAMES.find((item) => item.slug === topic);
-	const product =
-		PRODUCTS.find((item) => item.slug === topic) ||
-		(game ? { slug: game.slug, name: ui.gamesPage.items[game.slug].name } : null);
+	const game = GAMES.find((item) => item.slug === params.get("topic"));
+	const name = game && ui.gamesPage.items[game.slug].name;
+	const somethingElse = ui.form.types.length - 1;
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, []);
 
-	const backTo = product ? (game ? "/games" : `/products/${product.slug}`) : null;
-
-	const fallbackIndex = SITE.contact.collabTypes.length - 1;
-
 	return (
-		<Layout current={product ? (game ? "games" : "products") : "contact"}>
+		<Layout current={game ? "games" : "contact"}>
 			<Helmet>
-				<title>{`${t.tab} | ${SITE.name}`}</title>
+				<title>{`${t.tab} | ${site.name}`}</title>
 				<meta name="description" content={t.metaDesc} />
 			</Helmet>
 
-			<section className="page-hero">
-				<div className="wrap">
-					{backTo && (
-						<Link className="page-hero__back" to={backTo}>
-							{fmtText(t.backTo, { name: product.name })}
-						</Link>
-					)}
-					<h1 className="page-hero__title">
-						{product
-							? fmtText(t.aboutProduct, { name: product.name })
-							: SITE.contact.title}
-					</h1>
-					<p className="page-hero__lead">
-						{product
-							? t.productLead
-							: SITE.contact.lede}
-					</p>
-				</div>
-			</section>
-
-			<section className="section">
-				<div className="wrap two-col">
-					<div className="contact__card contact__card--plain">
-						<ContactForm
-							defaultTypeIndex={product ? fallbackIndex : undefined}
-							defaultMessage={
-								product ? fmtText(t.productMessage, { name: product.name }) : ""
-							}
-						/>
-					</div>
-					<div>
-						{backTo && (
-							<p className="prose">
-								<Link to={backTo}>{fmtText(t.backTo, { name: product.name })}</Link>
-							</p>
-						)}
-						<p className="prose">
-							{fmt(t.alt, {
-								email: (
-									<a href={`mailto:${INFO.main.email}`}>{INFO.main.email}</a>
-								),
+			<section className="contact contact--page">
+				<div className="wrap contact__grid">
+					<div className="contact__text">
+						<h1>{game ? fmtText(t.aboutProduct, { name }) : ui.contact.title}</h1>
+						<p className="contact__lede">{game ? t.productLead : ui.contact.lede}</p>
+						<p>
+							{fmt(ui.contact.orWrite, {
+								email: <a href={`mailto:${INFO.main.email}`}>{INFO.main.email}</a>,
 							})}
 						</p>
-						<p className="prose">
-							<a href={INFO.socials.linkedin} target="_blank" rel="noreferrer">
-								LinkedIn
-							</a>{" "}
-							·{" "}
-							<a href={INFO.socials.github} target="_blank" rel="noreferrer">
-								GitHub
-							</a>
-						</p>
+						{game && (
+							<p>
+								<Link to="/games">{t.backToGames}</Link>
+							</p>
+						)}
+					</div>
+					<div className="contact__form">
+						<ContactForm
+							defaultTypeIndex={game ? somethingElse : 0}
+							defaultMessage={game ? fmtText(t.productMessage, { name }) : ""}
+						/>
 					</div>
 				</div>
 			</section>

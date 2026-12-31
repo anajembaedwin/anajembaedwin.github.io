@@ -56,7 +56,7 @@ const Battle = ({ profile, enemySide, onDone, onQuit }) => {
 	// bring the field into view when the battle starts
 	useEffect(() => {
 		if (root.current) {
-			const top = root.current.getBoundingClientRect().top + window.scrollY - 84;
+			const top = root.current.getBoundingClientRect().top + window.scrollY - 16;
 			window.scrollTo({ top, behavior: "smooth" });
 		}
 	}, []);
@@ -292,17 +292,17 @@ const Play = () => {
 				<meta name="description" content={t.metaDesc} />
 			</Helmet>
 
-			<section className="page-hero">
-				<div className="wrap page-hero--split">
+			<section className="game-hero">
+				<div className="wrap game-hero__grid">
 					<div>
-						<h1 className="page-hero__title">{t.title}</h1>
-						<p className="page-hero__lead">{t.lead}</p>
+						<h1>{t.title}</h1>
+						<p>{t.lead}</p>
 					</div>
 					<GameBanner slug="tiny-wars" />
 				</div>
 			</section>
 
-			<section className="section">
+			<section className="band band--tight">
 				<div className="wrap">
 					{phase === "battle" && (
 						<Battle
@@ -330,11 +330,11 @@ const Play = () => {
 							<p className="result__note">
 								{fmt(t.result.record, { w: profile.wins, b: profile.battles, g: profile.glory })}
 							</p>
-							<div className="game-card__actions">
+							<div className="actions">
 								<button type="button" className="btn btn--hot" onClick={start}>
 									{t.result.again}
 								</button>
-								<button type="button" className="btn btn--ghost-dark" onClick={() => setPhase("lobby")}>
+								<button type="button" className="btn btn--line" onClick={() => setPhase("lobby")}>
 									{t.result.change}
 								</button>
 							</div>
@@ -424,10 +424,10 @@ const Play = () => {
 				</div>
 			</section>
 
-			<section className="section section--wash">
+			<section className="band band--raised">
 				<div className="wrap">
-					<h2 className="section-title">{t.war.title}</h2>
-					<p className="prose">{t.war.lead}</p>
+					<h2 className="title">{t.war.title}</h2>
+					<p className="lede">{t.war.lead}</p>
 					{totals ? (
 						<div className="war">
 							{SIDES.map((side) => (
@@ -454,12 +454,12 @@ const Play = () => {
 					) : (
 						<p className="war__offline">{t.war.offline}</p>
 					)}
-					<p className="prose war__next">{t.war.next}</p>
-					<div className="game-card__actions">
-						<Link className="btn btn--ghost-dark" to="/games/tiny-wars">
+					<p className="lede war__next">{t.war.next}</p>
+					<div className="actions">
+						<Link className="btn btn--line" to="/games/tiny-wars">
 							{t.war.village}
 						</Link>
-						<Link className="btn btn--ghost-dark" to="/games">
+						<Link className="btn btn--line" to="/games">
 							{t.war.back}
 						</Link>
 					</div>

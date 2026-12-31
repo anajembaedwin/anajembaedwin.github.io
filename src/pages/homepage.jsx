@@ -1,338 +1,250 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
 import Layout from "../site/Layout";
-import ResponsePanel from "../site/ResponsePanel";
-import Diagram from "../site/Diagram";
-import StatusChip from "../site/StatusChip";
 import ContactForm from "../site/ContactForm";
-import Floaters from "../site/Floaters";
-import Marquee from "../site/Marquee";
-import Testimonials from "../site/Testimonials";
+import Equation from "../site/Equation";
+import { OUTER, MIDDLE, INNER, PRODUCT_RINGS } from "../site/rings";
 
 import INFO from "../data/user";
-import LIVE from "../data/live";
-import STORE_URL from "../data/store";
-import { useI18n, fmt } from "../i18n";
+import WORK from "../data/work";
+import JOBS from "../data/jobs";
+import GAMES from "../data/games";
+import { useI18n, fmt, fmtText } from "../i18n";
+
+const ROOT = process.env.PUBLIC_URL || "";
+
+// "2026-10" becomes "Oct 2026" in the visitor's language.
+const month = (text, lang, withYear) => {
+	const [year, number] = text.split("-").map(Number);
+	const options = withYear ? { month: "short", year: "numeric" } : { month: "short" };
+	return new Intl.DateTimeFormat(lang, options).format(new Date(year, number - 1, 15));
+};
+
+// "Mar to Sep 2026" when both dates are in one year, otherwise both years show.
+const period = ({ from, to }, lang, t) => {
+	const oneYear = to && from.slice(0, 4) === to.slice(0, 4);
+	return fmtText(t.range, {
+		from: month(from, lang, !oneYear),
+		to: to ? month(to, lang, true) : t.now,
+	});
+};
 
 const Homepage = () => {
-	const { site: SITE, ui, products: PRODUCTS } = useI18n();
-	useEffect(() => {
-		if (!window.location.hash) {
-			window.scrollTo(0, 0);
-		}
-	}, []);
+	const { lang, site, ui, products } = useI18n();
+	// The first service starts open on a computer, and all start closed on a phone.
+	const [openService, setOpenService] = useState(() => (window.innerWidth < 760 ? -1 : 0));
 
-	// Fade sections in as they scroll into view.
 	useEffect(() => {
-		if (
-			window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-			!("IntersectionObserver" in window)
-		) {
-			return undefined;
-		}
-		const root = document.documentElement;
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("is-in");
-						observer.unobserve(entry.target);
-					}
-				});
-			},
-			{ threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
-		);
-		document
-			.querySelectorAll("[data-reveal]")
-			.forEach((el) => observer.observe(el));
-		root.classList.add("reveal-ready");
-		return () => {
-			observer.disconnect();
-			root.classList.remove("reveal-ready");
-		};
+		if (!window.location.hash) window.scrollTo(0, 0);
 	}, []);
 
 	return (
 		<Layout current="home">
 			<Helmet>
-				<title>{`${SITE.name} | ${SITE.hero.headline.replace(/\.$/, "")}`}</title>
+				<title>{`${site.name} | ${ui.home.title}`}</title>
+				<meta name="description" content={ui.home.lead} />
 			</Helmet>
 
 			<section className="hero">
-				<Floaters />
 				<div className="wrap hero__grid">
-					<div>
-						<h1 className="hero__title">{SITE.hero.headline}</h1>
-						<p className="hero__lead">{SITE.hero.lead}</p>
-						<p className="hero__avail">
-							<span aria-hidden="true" />
-							{ui.openToContracts}
-						</p>
-						<div className="hero__actions">
-							<Link className="btn btn--hot" to="/#contact" data-react="🚀,✨,💜">
+					<div className="hero__text">
+						<h1>{ui.home.title}</h1>
+						<p className="hero__lead">{ui.home.lead}</p>
+						<div className="actions">
+							<Link className="btn btn--hot" to="/#contact">
 								{ui.hire}
 							</Link>
-							<Link className="btn btn--ghost" to="/about">
-								{ui.aboutMe}
-							</Link>
-							<a className="btn btn--ghost" href={STORE_URL} target="_blank" rel="noreferrer">
-								{ui.storeBanner.cta} ↗
-							</a>
-						</div>
-					</div>
-					<ResponsePanel lines={SITE.response} />
-				</div>
-			</section>
-
-			<section className="proof" aria-label={ui.proofLabel}>
-				<div className="wrap proof__grid">
-					{SITE.proof.map((item) => (
-						<div className="proof__item" key={item.name}>
-							<div className="proof__name">{item.name}</div>
-							<div className="proof__text">{item.text}</div>
-						</div>
-					))}
-				</div>
-			</section>
-
-			<Marquee />
-
-			<section className="store-banner" aria-labelledby="store-banner-title">
-				<div className="wrap store-banner__grid" data-reveal>
-					<div>
-						<span className="store-banner__kicker">{ui.storeBanner.kicker}</span>
-						<h2 className="store-banner__title" id="store-banner-title">
-							{ui.storeBanner.title}
-						</h2>
-						<p className="store-banner__text">{ui.storeBanner.text}</p>
-						<div className="hero__actions">
-							<a className="btn btn--hot" href={STORE_URL} target="_blank" rel="noreferrer">
-								{ui.storeBanner.cta} ↗
-							</a>
-							<Link className="btn btn--ghost" to="/products/beezylabs-store">
-								{ui.storeBanner.more}
+							<Link className="btn btn--line" to="/#work">
+								{ui.home.seeWork}
 							</Link>
 						</div>
+						<p>{ui.home.base}</p>
 					</div>
-					<div className="store-banner__art" aria-hidden="true">
-						<span>&lt;/&gt;</span>
-						<span>.zip</span>
-						<span>API</span>
-						<span>$</span>
+					<div className="hero__photo">
+						<svg aria-hidden="true" viewBox="-310 -310 620 620">
+							<path className="hero__ring hero__ring--outer" d={OUTER} />
+							<path className="hero__ring" d={MIDDLE} />
+							<path className="hero__ring hero__ring--inner" d={INNER} />
+						</svg>
+						<img src={`${ROOT}/edwin.webp`} alt={ui.home.photoAlt} />
 					</div>
 				</div>
 			</section>
 
-			<section className="section" id="services">
-				<div className="wrap" data-reveal>
-					<h2 className="section-title">{SITE.services.title}</h2>
-					<p className="section-lede">{SITE.services.lede}</p>
-					<div className="services">
-						{SITE.services.items.map((service, index) => (
-							<details
-								className="service"
-								key={service.title}
-								open={index === 0}
-							>
-								<summary>{service.title}</summary>
-								<div className="service__body">
-									<p>{service.text}</p>
-									<ul>
-										{service.included.map((line) => (
-											<li key={line}>{line}</li>
-										))}
-									</ul>
+			<section className="band band--line" id="work">
+				<div className="wrap">
+					<div className="intro">
+						<h2 className="title">{ui.work.title}</h2>
+						<p>{ui.work.lede}</p>
+					</div>
+					{WORK.map((item) => {
+						const text = ui.work.items[item.id];
+						return (
+							<article className="work" key={item.id}>
+								<div className="work__name">
+									<img
+										src={`${ROOT}/logos/${item.id}.webp`}
+										alt={fmtText(ui.logoAlt, { name: item.name })}
+										width="132"
+										height="88"
+										loading="lazy"
+									/>
+									<h3>{item.name}</h3>
 								</div>
-							</details>
+								<div className="work__text">
+									<p className="strong">{text.what}</p>
+									<p>{text.did}</p>
+								</div>
+								<div className="work__text">
+									<p>{text.result}</p>
+									<a href={item.url} target="_blank" rel="noreferrer">
+										{fmtText(ui.work.visit, { site: item.site })}
+									</a>
+								</div>
+							</article>
+						);
+					})}
+				</div>
+			</section>
+
+			<section className="band" id="services">
+				<div className="wrap split">
+					<div className="split__head">
+						<h2 className="title">{ui.services.title}</h2>
+						<p>{ui.services.lede}</p>
+					</div>
+					<div className="split__body">
+						{ui.services.items.map((service, i) => {
+							const open = openService === i;
+							return (
+								<div className="service" key={service.title}>
+									<h3>
+										<button
+											type="button"
+											aria-expanded={open}
+											aria-controls={`service-${i}`}
+											onClick={() => setOpenService(open ? -1 : i)}
+										>
+											<span>{service.title}</span>
+											<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22">
+												<path d={open ? "M2 11H20" : "M2 11H20M11 2V20"} />
+											</svg>
+										</button>
+									</h3>
+									<div className="service__body" id={`service-${i}`} hidden={!open}>
+										<p>{service.text}</p>
+										<ul>
+											{service.points.map((point) => (
+												<li key={point}>{point}</li>
+											))}
+										</ul>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				</div>
+			</section>
+
+			<Equation />
+
+			<section className="band" id="experience">
+				<div className="wrap split">
+					<h2 className="title split__head">{ui.jobs.title}</h2>
+					<div className="split__body">
+						{JOBS.map((job) => (
+							<div className="job" key={job.company}>
+								<div className="job__name">
+									{job.logo && (
+										<img
+											src={`${ROOT}/logos/${job.logo}`}
+											alt={fmtText(ui.logoAlt, { name: job.company })}
+											width="52"
+											height="52"
+											loading="lazy"
+										/>
+									)}
+									<h3>{job.company}</h3>
+								</div>
+								<div className="job__roles">
+									{job.roles.map((role) => (
+										<div className="job__role" key={role.from}>
+											<span>{ui.jobs.roles[role.role]}</span>
+											<span className="quiet">{period(role, lang, ui.jobs)}</span>
+										</div>
+									))}
+								</div>
+							</div>
 						))}
 					</div>
 				</div>
 			</section>
 
-			<section className="section section--wash">
-				<div className="wrap" data-reveal>
-					<h2 className="section-title">{SITE.process.title}</h2>
-					<ol className="steps">
-						{SITE.process.steps.map((step, i) => (
-							<li className="step" key={step.title}>
-								<div className="step__label">{ui.step} {i + 1}</div>
-								<div className="step__title">{step.title}</div>
-								<div className="step__text">{step.text}</div>
-							</li>
-						))}
-					</ol>
-				</div>
-			</section>
-
-			<section className="section" id="work">
-				<div className="wrap" data-reveal>
-					<h2 className="section-title">{SITE.work.title}</h2>
-					<div className="work">
-						{SITE.work.items.map((item) => (
-							<article className="work__row" key={item.name}>
-								<div>
-									<h3 className="work__name">{item.name}</h3>
-									<div className="work__tag">{item.tag}</div>
-									{item.link && (
-										<a
-											className="work__link"
-											href={item.link.url}
-											target="_blank"
-											rel="noreferrer"
-										>
-											{item.link.label}
+			<section className="band band--raised" id="products">
+				<div className="wrap">
+					<div className="intro intro--row">
+						<h2 className="title">{ui.own.title}</h2>
+						<Link to="/products">{ui.own.all}</Link>
+					</div>
+					<div className="cards">
+						{products.map((product) => (
+							<article className={`card${product.url ? " card--brass" : ""}`} key={product.slug}>
+								<svg aria-hidden="true" viewBox="-106 -106 212 212">
+									<path d={PRODUCT_RINGS[product.slug]} />
+								</svg>
+								<p className="card__status">{ui.status[product.status]}</p>
+								<div className="card__text">
+									<h3>{product.name}</h3>
+									<p>{product.card}</p>
+									{product.url ? (
+										<a href={product.url} target="_blank" rel="noreferrer">
+											{ui.visitStore}
 										</a>
+									) : (
+										<Link to={`/products#${product.slug}`}>{ui.notify.button}</Link>
 									)}
 								</div>
-								<div>
-									<div className="work__label">{ui.whatIDid}</div>
-									{item.role}
-								</div>
-								{item.outcome && (
-									<div>
-										<div className="work__label">{ui.outcome}</div>
-										{item.outcome}
-									</div>
-								)}
-							</article>
-						))}
-					</div>
-					<p className="work__more">
-						{fmt(ui.codeSamples, {
-							projects: <Link to="/projects">{ui.projectsLink}</Link>,
-							github: (
-								<a href={INFO.socials.github} target="_blank" rel="noreferrer">
-									GitHub
-								</a>
-							),
-						})}
-					</p>
-				</div>
-			</section>
-
-			<section className="section section--wash" id="live">
-				<div className="wrap" data-reveal>
-					<h2 className="section-title">{ui.liveTitle}</h2>
-					<p className="section-lede">{ui.liveLede}</p>
-					<div className="product-grid">
-						{LIVE.map((item) => (
-							<article className="product-card" key={item.id}>
-								{item.logo && (
-									<img className="live__logo" src={item.logo} alt="" loading="lazy" />
-								)}
-								<StatusChip status="live" />
-								<h3>{item.name}</h3>
-								<p>{ui.liveItems[item.id]}</p>
-								<a href={item.url} target="_blank" rel="noreferrer">
-									{ui.visitSite} ↗
-								</a>
 							</article>
 						))}
 					</div>
 				</div>
 			</section>
 
-			<section className="section section--blueprint">
-				<div className="wrap" data-reveal>
-					<h2 className="section-title">{SITE.diagram.title}</h2>
-					<p className="section-lede">{SITE.diagram.lede}</p>
-					<div
-						className="diagram-scroll"
-						tabIndex="0"
-						role="region"
-						aria-label="System diagram"
-					>
-						<Diagram />
+			<section className="band" id="games">
+				<div className="wrap split">
+					<div className="split__head">
+						<h2 className="title">{ui.breakTime.title}</h2>
+						<p>{ui.breakTime.lede}</p>
 					</div>
-				</div>
-			</section>
-
-			{PRODUCTS.length > 0 && (
-				<section className="section" id="products">
-					<div className="wrap" data-reveal>
-						<div className="section-head">
-							<h2 className="section-title">{ui.productsTitle}</h2>
-							<Link to="/products">{ui.allProducts}</Link>
-						</div>
-						<div className="product-grid">
-							{PRODUCTS.map((product) => (
-								<article className="product-card" key={product.slug}>
-									<StatusChip status={product.status} />
-									<h3>{product.name}</h3>
-									<p>{product.pitch}</p>
-									<Link to={`/products/${product.slug}`}>
-										{fmt(ui.viewProduct, { name: product.name })}
-									</Link>
-								</article>
-							))}
-						</div>
-					</div>
-				</section>
-			)}
-
-			<section className="section section--wash">
-				<div className="wrap two-col" data-reveal>
-					<div>
-						<h2 className="section-title">{SITE.leadership.title}</h2>
-						<p className="prose">{SITE.leadership.text}</p>
-					</div>
-					<ul className="principles">
-						{SITE.leadership.principles.map((line) => (
-							<li key={line}>{line}</li>
+					<div className="split__body">
+						{GAMES.filter((game) => game.play).map((game) => (
+							<div className="game-row" key={game.slug}>
+								<Link to={game.play}>{ui.gamesPage.items[game.slug].name}</Link>
+								<span>{ui.gamesPage.items[game.slug].short}</span>
+							</div>
 						))}
-					</ul>
-				</div>
-			</section>
-
-			<section className="section" id="about">
-				<div className="wrap about-teaser" data-reveal>
-					<div>
-						<h2 className="section-title">{SITE.about.title}</h2>
-						<p className="prose">{SITE.about.text[0]}</p>
 					</div>
-					<Link className="btn btn--hot" to="/about">
-						{ui.aboutMe}
-					</Link>
 				</div>
 			</section>
-
-			<Testimonials items={SITE.testimonials} />
 
 			<section className="contact" id="contact">
-				<div className="wrap two-col" data-reveal>
-					<div>
-						<h2 className="contact__title">{SITE.contact.title}</h2>
-						<p className="contact__lede">{SITE.contact.lede}</p>
-						{SITE.contact.responseTimes && (
-							<dl className="response-times">
-								{SITE.contact.responseTimes.map((row) => (
-									<div key={row.channel}>
-										<dt>{row.channel}</dt>
-										<dd>{row.time}</dd>
-									</div>
-								))}
-							</dl>
-						)}
-						<p className="contact__alt">
-							{fmt(ui.contactAlt, {
-								email: (
-									<a href={`mailto:${INFO.main.email}`}>{INFO.main.email}</a>
-								),
-								linkedin: (
-									<a
-										href={INFO.socials.linkedin}
-										target="_blank"
-										rel="noreferrer"
-									>
-										LinkedIn
-									</a>
-								),
+				<svg className="contact__rings" aria-hidden="true" viewBox="-310 -310 620 620">
+					<path d={MIDDLE} />
+					<path d={OUTER} />
+				</svg>
+				<div className="wrap contact__grid">
+					<div className="contact__text">
+						<h2>{ui.contact.title}</h2>
+						<p className="contact__lede">{ui.contact.lede}</p>
+						<p>
+							{fmt(ui.contact.orWrite, {
+								email: <a href={`mailto:${INFO.main.email}`}>{INFO.main.email}</a>,
 							})}
 						</p>
 					</div>
-					<div className="contact__card">
+					<div className="contact__form">
 						<ContactForm />
 					</div>
 				</div>

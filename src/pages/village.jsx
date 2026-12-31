@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet";
 
 import Layout from "../site/Layout";
 import GameBanner from "../site/GameBanner";
+import TinyPeople from "../site/TinyPeople";
 import { ROLES, GLYPHS, SIDES } from "../site/tiny";
 
 import { useI18n } from "../i18n";
@@ -51,19 +52,19 @@ const Village = () => {
 				<meta name="description" content={t.metaDesc} />
 			</Helmet>
 
-			<section className="page-hero">
-				<div className="wrap page-hero--split">
+			<section className="game-hero">
+				<div className="wrap game-hero__grid">
 					<div>
-						<h1 className="page-hero__title">{t.title}</h1>
-						<p className="page-hero__lead">{t.lead}</p>
+						<h1>{t.title}</h1>
+						<p>{t.lead}</p>
 					</div>
 					<GameBanner slug="tiny-wars" />
 				</div>
 			</section>
 
-			<section className="section">
+			<section className="band band--tight">
 				<div className="wrap">
-					<h2 className="section-title">{t.stageTitle}</h2>
+					<h2 className="title">{t.stageTitle}</h2>
 					<div className="village-stage" role="img" aria-label={t.stageLabel}>
 						{PROPS.map((prop, i) => (
 							<span
@@ -80,10 +81,10 @@ const Village = () => {
 				</div>
 			</section>
 
-			<section className="section section--wash">
+			<section className="band band--raised">
 				<div className="wrap">
-					<h2 className="section-title">{t.castTitle}</h2>
-					<p className="prose">{t.castLead}</p>
+					<h2 className="title">{t.castTitle}</h2>
+					<p className="lede">{t.castLead}</p>
 					<div className="cast-grid">
 						{ROLES.map((role, i) => (
 							<article className="cast-card" key={i}>
@@ -114,10 +115,10 @@ const Village = () => {
 				</div>
 			</section>
 
-			<section className="section">
+			<section className="band band--tight">
 				<div className="wrap">
-					<h2 className="section-title">{t.lockedTitle}</h2>
-					<p className="prose">{t.lockedLead}</p>
+					<h2 className="title">{t.lockedTitle}</h2>
+					<p className="lede">{t.lockedLead}</p>
 					<div className="locked-grid">
 						{t.locked.map((name) => (
 							<article className="locked-card" key={name}>
@@ -125,23 +126,24 @@ const Village = () => {
 									?
 								</span>
 								<h3>{name}</h3>
-								<span className="game-tag">{t.lockedBadge}</span>
+								<span className="quiet">{t.lockedBadge}</span>
 							</article>
 						))}
 					</div>
-					<div className="game-card__actions">
+					<div className="actions">
 						<Link className="btn btn--hot" to="/games/tiny-wars/play">
 							{ui.gamesPage.play}
 						</Link>
-						<Link className="btn btn--ghost-dark" to="/contact?topic=tiny-wars">
+						<Link className="btn btn--line" to="/contact?topic=tiny-wars">
 							{t.follow}
 						</Link>
-						<Link className="btn btn--ghost-dark" to="/games">
+						<Link className="btn btn--line" to="/games">
 							{t.back}
 						</Link>
 					</div>
 				</div>
 			</section>
+			<TinyPeople />
 		</Layout>
 	);
 };
