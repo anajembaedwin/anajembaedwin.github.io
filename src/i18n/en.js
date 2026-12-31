@@ -12,7 +12,6 @@ const en = {
 		hire: "Hire me",
 		footer: "Edwin Anajemba, Abuja, Nigeria",
 		logoAlt: "{name} logo",
-		visitStore: "Visit the store",
 		nav: {
 			label: "Main",
 			work: "Work",
@@ -129,15 +128,11 @@ const en = {
 		},
 		status: {
 			live: "Live",
-			beta: "In beta",
-			building: "Being built",
-		},
-		notify: {
-			label: "Your email",
-			button: "Get notified",
-			done: "You’re on the list. I’ll email you when it opens.",
-			subject: "{name}: tell me when it opens",
-			message: "Please tell me when {name} opens.",
+			beta: "In private beta",
+			test: "In test mode",
+			early: "Early version",
+			waitlist: "Waitlist open",
+			preview: "In preview",
 		},
 		breakTime: {
 			title: "Take a break",

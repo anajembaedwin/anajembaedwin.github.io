@@ -5,7 +5,8 @@ import { Helmet } from "react-helmet";
 import Layout from "../site/Layout";
 import ContactForm from "../site/ContactForm";
 import Equation from "../site/Equation";
-import { OUTER, MIDDLE, INNER, PRODUCT_RINGS } from "../site/rings";
+import ProductCard from "../site/ProductCard";
+import { OUTER, MIDDLE, INNER } from "../site/rings";
 
 import INFO from "../data/user";
 import WORK from "../data/work";
@@ -189,24 +190,8 @@ const Homepage = () => {
 						<Link to="/products">{ui.own.all}</Link>
 					</div>
 					<div className="cards">
-						{products.map((product) => (
-							<article className={`card${product.url ? " card--brass" : ""}`} key={product.slug}>
-								<svg aria-hidden="true" viewBox="-106 -106 212 212">
-									<path d={PRODUCT_RINGS[product.slug]} />
-								</svg>
-								<p className="card__status">{ui.status[product.status]}</p>
-								<div className="card__text">
-									<h3>{product.name}</h3>
-									<p>{product.card}</p>
-									{product.url ? (
-										<a href={product.url} target="_blank" rel="noreferrer">
-											{ui.visitStore}
-										</a>
-									) : (
-										<Link to={`/products#${product.slug}`}>{ui.notify.button}</Link>
-									)}
-								</div>
-							</article>
+						{products.map((product, i) => (
+							<ProductCard key={product.slug} product={product} main={i < 2} brass={i === 0} />
 						))}
 					</div>
 				</div>

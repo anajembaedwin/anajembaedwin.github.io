@@ -51,6 +51,22 @@ test("the home page shows the title, the logos and the JointEarn link", () => {
 	);
 });
 
+test.each(["/", "/products"])("%s shows all five products with their status and link", (page) => {
+	open(page);
+	[
+		["MyAgentBill", "In test mode", "Visit MyAgentBill"],
+		["MyAgentGate", "Early version", "Visit MyAgentGate"],
+		["BeezyTraffic", "In private beta", "Visit BeezyTraffic"],
+		["BeezyApply", "Waitlist open", "Join the waitlist"],
+		["BeezyLabs Store", "In preview", "See the preview"],
+	].forEach(([name, status, link]) => {
+		expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+		expect(screen.getByAltText(`${name} logo`)).toBeInTheDocument();
+		expect(screen.getByText(status)).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: link })).toHaveAttribute("href");
+	});
+});
+
 test("job dates read naturally", () => {
 	open("/");
 	expect(screen.getByText("Oct 2026 to now")).toBeInTheDocument();
@@ -108,6 +124,7 @@ test.each([
 	["/projects", "/products#code"],
 	["/ai-solutions", "/#services"],
 	["/products/beezyapply", "/products#beezyapply"],
+	["/products/myagentbill", "/products#myagentbill"],
 ])("the old address %s goes to %s", async (from, to) => {
 	open(from);
 	await waitFor(() => expect(address).toBe(to));

@@ -25,6 +25,9 @@ export const OUTER = ring(262, 34, 16, 8);
 export const MIDDLE = ring(184, 36, 12, 8);
 export const INNER = ring(108, 32, 8, 6);
 export const PRODUCT_RINGS = {
-	"beezylabs-store": ring(74, 26, 8, 9),
+	myagentbill: ring(70, 30, 9, 8),
+	myagentgate: ring(66, 36, 5, 9),
+	beezytraffic: ring(78, 22, 14, 6),
 	beezyapply: ring(66, 34, 6, 9),
+	"beezylabs-store": ring(74, 26, 8, 9),
 };

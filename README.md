@@ -49,7 +49,8 @@ This builds the site and publishes the `build` folder to the `gh-pages` branch. 
 - **Wording**: `src/i18n/`, one file per language. Change a line in all four.
 - **Companies and links**: `src/data/work.js`
 - **Work history**: `src/data/jobs.js`. Keep it the same as LinkedIn.
-- **Own products**: `src/data/products.js`
+- **Own products**: `src/data/products.js`. Each one needs a logo in `public/logos/<slug>.webp` and a pattern in `src/site/rings.js`. Change its `status` when it moves on.
+- **Edwin's logo**: `public/logo.svg`. The browser icons (`favicon.ico` and the `.png` files in `public/`) are the same logo.
 - **Code projects**: `src/data/repos.js`
 - **Logos**: `public/logos/`. To add one to a job, put the file there and write its name in `jobs.js`.
 - **Colours**: the top of `src/index.css`

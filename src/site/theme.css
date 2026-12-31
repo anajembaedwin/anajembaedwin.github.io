@@ -199,7 +199,9 @@
 
 .header__name,
 .header__name:hover {
-	padding: 8px 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
 	color: var(--text);
 	font-size: 1.3rem;
 	font-weight: 600;
@@ -637,39 +639,64 @@
 /* ---------- home: own products ---------- */
 
 .cards {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+	display: flex;
+	flex-wrap: wrap;
 	gap: 24px;
 }
 
 .card {
 	position: relative;
 	overflow: hidden;
+	flex: 1 1 max(300px, 30%);
+	min-width: 0;
+	max-width: 100%;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	gap: 32px;
-	min-height: clamp(270px, 26vw, 370px);
+	min-height: clamp(270px, 25vw, 350px);
 	padding: clamp(26px, 2.6vw, 36px);
 	border-radius: 10px;
 	background: var(--raised);
 }
 
+.card--main {
+	flex-basis: max(300px, 45%);
+}
+
+/* On the Products page a wrapper holds the place links jump to. */
+.cards__item {
+	flex: 1 1 max(300px, 30%);
+	min-width: 0;
+	max-width: 100%;
+	display: flex;
+}
+
 .card svg {
 	position: absolute;
-	right: -80px;
+	right: -90px;
 	top: -110px;
-	width: clamp(200px, 24vw, 320px);
+	width: 200px;
 	fill: none;
 	stroke: var(--brass-dark);
 	stroke-width: 0.8;
 }
 
-.card__status,
-.product__status {
+.card--main svg {
+	width: clamp(200px, 19vw, 260px);
+}
+
+.product-logo {
 	position: relative;
-	color: var(--brass-light);
+	display: flex;
+	align-items: center;
+	gap: 16px;
 	font-weight: 500;
+}
+
+.product-logo img {
+	flex: none;
+	border-radius: 22%;
 }
 
 .card__text {
@@ -680,7 +707,7 @@
 }
 
 .card h3 {
-	font-size: 2.1rem;
+	font-size: 2rem;
 	line-height: 1.1;
 	letter-spacing: -0.015em;
 }
@@ -705,7 +732,7 @@
 
 .card--brass p,
 .card--brass a,
-.product--brass p {
+.product--brass .product__pitch {
 	color: var(--ground);
 }
 
@@ -1085,41 +1112,6 @@
 
 .product .btn {
 	margin-top: 8px;
-}
-
-.notify {
-	width: 100%;
-	margin-top: 8px;
-}
-
-.notify__row {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 12px;
-}
-
-.notify .field {
-	flex: 1 1 240px;
-}
-
-.notify .btn {
-	margin: 0;
-	min-height: 48px;
-}
-
-.notify__note {
-	margin-top: 8px;
-	color: var(--brass-light);
-}
-
-.notify__note:empty {
-	display: none;
-}
-
-.notify__done {
-	color: var(--brass-light);
-	font-weight: 600;
 }
 
 .filters {

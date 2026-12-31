@@ -1,5 +1,4 @@
-// Sends a message to Edwin's inbox. Used by the contact form and by the
-// "Get notified" form on the Products page.
+// Sends a message from the contact form to Edwin's inbox.
 import INFO from "../data/user";
 
 // Web3Forms access key. It is made to be public in website code.

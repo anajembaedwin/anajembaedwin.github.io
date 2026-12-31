@@ -66,6 +66,7 @@ const Layout = ({ children, current }) => {
 
 			<header className="header wrap">
 				<Link className="header__name" to="/" onClick={goHome}>
+					<img src={`${process.env.PUBLIC_URL || ""}/logo.svg`} alt="" width="44" height="44" />
 					{site.name}
 				</Link>
 				<button

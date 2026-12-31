@@ -12,7 +12,6 @@ const fr = {
 		hire: "Travailler avec moi",
 		footer: "Edwin Anajemba, Abuja, Nigeria",
 		logoAlt: "Logo de {name}",
-		visitStore: "Visiter la boutique",
 		nav: {
 			label: "Principal",
 			work: "Réalisations",
@@ -129,15 +128,11 @@ const fr = {
 		},
 		status: {
 			live: "En ligne",
-			beta: "En bêta",
-			building: "En construction",
-		},
-		notify: {
-			label: "Votre e-mail",
-			button: "Me prévenir",
-			done: "Vous êtes sur la liste. Je vous écrirai à l’ouverture.",
-			subject: "{name} : me prévenir à l’ouverture",
-			message: "Merci de me prévenir à l’ouverture de {name}.",
+			beta: "En bêta privée",
+			test: "En mode test",
+			early: "Première version",
+			waitlist: "Liste d’attente",
+			preview: "En avant-première",
 		},
 		breakTime: {
 			title: "Faites une pause",
@@ -565,18 +560,35 @@ const fr = {
 		},
 	},
 	products: {
-		"beezylabs-store": {
-			card: "Logiciels, intégrations, modèles et scripts pour les développeurs et les petites équipes. Payez par carte, en nairas ou en USDC et téléchargez aussitôt.",
-			pitch: "Une petite boutique pour les logiciels, intégrations, modèles et scripts que je construis. Pour les développeurs et les petites équipes qui veulent du code prêt à l’emploi.",
+		myagentbill: {
+			action: "Visiter MyAgentBill",
+			pitch: "Payez les factures des personnes que vous soutenez. Elles demandent, vous approuvez, et c’est payé dans les limites que vous fixez.",
 			highlights: [
-				"Téléchargement immédiat, avec une clé de licence par achat",
-				"Paiement par carte, en nairas ou en USDC",
-				"Sans mot de passe : connexion par un lien à usage unique",
+				"Pour les familles : crédit téléphonique, électricité et données au même endroit",
+				"Pour les entreprises : une limite pour chaque personne",
+				"Un reçu pour chaque facture, et une demande répétée n’est jamais payée deux fois",
 			],
 		},
+		myagentgate: {
+			action: "Visiter MyAgentGate",
+			pitch: "Permet au propriétaire d’une API de facturer les agents d’IA à chaque requête. L’agent paie d’abord, puis reçoit la réponse.",
+			highlights: [
+				"Le propriétaire fixe un prix par requête",
+				"Si l’API échoue, l’agent est remboursé",
+				"Un registre des paiements qui montre si quelque chose a été modifié",
+			],
+		},
+		beezytraffic: {
+			action: "Visiter BeezyTraffic",
+			pitch: "Montre quels programmes utilisent votre connexion, à qui ils se connectent et ce qui est ouvert vers l’extérieur.",
+		},
 		beezyapply: {
-			card: "Aide les chercheurs d’emploi au Nigeria à adapter leur CV à chaque offre, avec l’IA.",
+			action: "Rejoindre la liste d’attente",
 			pitch: "Aide les chercheurs d’emploi au Nigeria à adapter leur CV à chaque offre, avec l’IA.",
+		},
+		"beezylabs-store": {
+			action: "Voir l’avant-première",
+			pitch: "Une boutique pour les logiciels, intégrations, modèles et scripts que je construis. Rien n’est encore en vente.",
 		},
 	},
 };

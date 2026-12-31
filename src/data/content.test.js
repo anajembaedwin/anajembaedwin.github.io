@@ -12,6 +12,7 @@ import JOBS from "./jobs";
 import REPOS, { TOPICS } from "./repos";
 import GAMES from "./games";
 import PRODUCTS from "./products";
+import { PRODUCT_RINGS } from "../site/rings";
 
 // Lists every line of wording as "place.in.the.file".
 const places = (value, at = "") =>
@@ -52,6 +53,21 @@ test("every job has a known role, and its logo exists", () => {
 	JOBS.forEach((job) => {
 		expect(job.logo === "" || exists(`logos/${job.logo}`)).toBe(true);
 		job.roles.forEach((role) => expect(en.ui.jobs.roles[role.role]).toBeDefined());
+	});
+});
+
+test("every product has a logo, a pattern, a link and a known status", () => {
+	PRODUCTS.forEach((product) => {
+		expect(exists(`logos/${product.slug}.webp`)).toBe(true);
+		expect(PRODUCT_RINGS[product.slug]).toBeDefined();
+		expect(product.url).toMatch(/^https:\/\//);
+		expect(en.ui.status[product.status]).toBeDefined();
+	});
+});
+
+test("Edwin's logo and the browser icons are there", () => {
+	["logo.svg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"].forEach((file) => {
+		expect(exists(file)).toBe(true);
 	});
 });
 

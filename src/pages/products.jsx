@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 
 import Layout from "../site/Layout";
 import HireBand from "../site/HireBand";
-import NotifyForm from "../site/NotifyForm";
+import ProductCard, { ProductLogo } from "../site/ProductCard";
 import { PRODUCT_RINGS } from "../site/rings";
 import REPOS, { TOPICS } from "../data/repos";
 import { useI18n } from "../i18n";
@@ -86,9 +86,9 @@ const Products = () => {
 				<p>{t.lead}</p>
 			</section>
 
-			{products.map((product) => (
+			{products.slice(0, 2).map((product, i) => (
 				<section
-					className={`product${product.url ? " product--brass" : ""}`}
+					className={`product${i === 0 ? " product--brass" : ""}`}
 					id={product.slug}
 					key={product.slug}
 				>
@@ -97,27 +97,36 @@ const Products = () => {
 					</svg>
 					<div className="wrap">
 						<div className="product__text">
-							<p className="product__status">{ui.status[product.status]}</p>
+							<ProductLogo product={product} size="76" />
 							<h2 className="title">{product.name}</h2>
 							<p className="product__pitch">{product.pitch}</p>
-							{product.highlights.length > 0 && (
-								<ul>
-									{product.highlights.map((line) => (
-										<li key={line}>{line}</li>
-									))}
-								</ul>
-							)}
-							{product.url ? (
-								<a className="btn btn--dark" href={product.url} target="_blank" rel="noreferrer">
-									{ui.visitStore}
-								</a>
-							) : (
-								<NotifyForm product={product} />
-							)}
+							<ul>
+								{product.highlights.map((line) => (
+									<li key={line}>{line}</li>
+								))}
+							</ul>
+							<a
+								className={`btn ${i === 0 ? "btn--dark" : "btn--hot"}`}
+								href={product.url}
+								target="_blank"
+								rel="noreferrer"
+							>
+								{product.action}
+							</a>
 						</div>
 					</div>
 				</section>
 			))}
+
+			<section className="band band--raised">
+				<div className="wrap cards">
+					{products.slice(2).map((product) => (
+						<div className="cards__item" id={product.slug} key={product.slug}>
+							<ProductCard product={product} />
+						</div>
+					))}
+				</div>
+			</section>
 
 			<Code />
 			<HireBand />

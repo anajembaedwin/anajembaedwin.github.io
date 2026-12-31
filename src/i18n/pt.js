@@ -12,7 +12,6 @@ const pt = {
 		hire: "Contratar-me",
 		footer: "Edwin Anajemba, Abuja, Nigéria",
 		logoAlt: "Logótipo de {name}",
-		visitStore: "Visitar a loja",
 		nav: {
 			label: "Principal",
 			work: "Trabalho",
@@ -129,15 +128,11 @@ const pt = {
 		},
 		status: {
 			live: "Online",
-			beta: "Em beta",
-			building: "Em construção",
-		},
-		notify: {
-			label: "O seu e-mail",
-			button: "Avisar-me",
-			done: "Está na lista. Escrevo-lhe quando abrir.",
-			subject: "{name}: avisar-me quando abrir",
-			message: "Por favor, avise-me quando {name} abrir.",
+			beta: "Em beta privada",
+			test: "Em modo de teste",
+			early: "Primeira versão",
+			waitlist: "Lista de espera",
+			preview: "Pré-visualização",
 		},
 		breakTime: {
 			title: "Faça uma pausa",
@@ -565,18 +560,35 @@ const pt = {
 		},
 	},
 	products: {
-		"beezylabs-store": {
-			card: "Software, integrações, modelos e scripts para programadores e equipas pequenas. Pague com cartão, nairas ou USDC e descarregue logo.",
-			pitch: "Uma pequena loja para o software, as integrações, os modelos e os scripts que construo. Para programadores e equipas pequenas que querem código pronto a usar.",
+		myagentbill: {
+			action: "Visitar o MyAgentBill",
+			pitch: "Pague as contas das pessoas que apoia. Elas pedem, você aprova e é pago dentro dos limites que definir.",
 			highlights: [
-				"Descarga imediata, com uma chave de licença por compra",
-				"Pague com cartão, nairas ou USDC",
-				"Sem palavras-passe: entre com uma ligação de uso único por e-mail",
+				"Para famílias: carregamentos, luz e dados num só lugar",
+				"Para empresas: um limite para cada pessoa",
+				"Um recibo por cada conta, e um pedido repetido nunca é pago duas vezes",
 			],
 		},
+		myagentgate: {
+			action: "Visitar o MyAgentGate",
+			pitch: "Permite ao dono de uma API cobrar aos agentes de IA por cada pedido. O agente paga primeiro e depois recebe a resposta.",
+			highlights: [
+				"O dono define um preço por pedido",
+				"Se a API falhar, o agente é reembolsado",
+				"Um registo de pagamentos que mostra se algo foi alterado",
+			],
+		},
+		beezytraffic: {
+			action: "Visitar o BeezyTraffic",
+			pitch: "Mostra que programas usam a sua internet, a quem se ligam e o que está aberto ao exterior.",
+		},
 		beezyapply: {
-			card: "Ajuda quem procura emprego na Nigéria a adaptar o CV a cada vaga, com IA.",
+			action: "Entrar na lista de espera",
 			pitch: "Ajuda quem procura emprego na Nigéria a adaptar o CV a cada vaga, com IA.",
+		},
+		"beezylabs-store": {
+			action: "Ver a pré-visualização",
+			pitch: "Uma loja para o software, as integrações, os modelos e os scripts que construo. Ainda não há nada à venda.",
 		},
 	},
 };
