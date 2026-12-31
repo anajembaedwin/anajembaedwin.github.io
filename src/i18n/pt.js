@@ -23,7 +23,7 @@ const pt = {
 		},
 		liveStats: {"live": "Ao vivo", "online": "online agora", "playing": "a jogar", "visits": "visitas hoje", "plays": "partidas hoje", "note": "Anónimo. Sem cookies, nenhum IP guardado."},
 		footerSub:
-			"Engenheiro de produto e líder de equipa. Web e infraestrutura, a trabalhar a partir de África.",
+			"Engenheiro de software full stack e líder de equipa. Web e infraestrutura, a trabalhar a partir de África.",
 		footerLinks: { github: "GitHub", linkedin: "LinkedIn", email: "E-mail" },
 		hire: "Contrate-me para um projeto",
 		aboutMe: "Sobre mim",
@@ -522,7 +522,7 @@ const pt = {
 	},
 	site: {
 		hero: {
-			headline: "Engenheiro de software de produto.",
+			headline: "Engenheiro de software full stack.",
 			lead: "Lidero a equipa de produto na JointEarn e construo as plataformas web e a infraestrutura cloud por trás dos produtos, dos pagamentos à Web3.",
 		},
 		response: [

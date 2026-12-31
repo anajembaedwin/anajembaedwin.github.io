@@ -7,7 +7,7 @@ export const SITE = {
 	company: "JointEarn",
 
 	hero: {
-		headline: "Software product engineer.",
+		headline: "Full-stack software engineer.",
 		lead: "I lead the product team at JointEarn and build the web platforms and cloud infrastructure behind products, from payments to Web3.",
 	},
 

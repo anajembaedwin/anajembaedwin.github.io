@@ -1,6 +1,6 @@
 # Edwin Anajemba
 
-Personal site of Edwin Anajemba, software product engineer. I lead the product team at JointEarn and build web platforms and cloud infrastructure, from payments to Web3.
+Personal site of Edwin Anajemba, full-stack software engineer. I lead the product team at JointEarn and build web platforms and cloud infrastructure, from payments to Web3.
 
 **Live:** https://anajembaedwin.github.io
 
