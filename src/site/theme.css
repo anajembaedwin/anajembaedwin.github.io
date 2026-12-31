@@ -364,13 +364,23 @@
 	height: clamp(370px, 48vw, 690px);
 }
 
-.hero__photo svg {
+/* Exactly as big as the picture, so the rings can be placed on the head. */
+.hero__portrait {
 	position: absolute;
 	left: 50%;
-	top: 50%;
-	width: 128%;
-	max-width: 760px;
-	transform: translate(-50%, -54%);
+	bottom: 0;
+	height: 88%;
+	aspect-ratio: 1066 / 1280;
+	transform: translateX(-52%);
+}
+
+/* The middle of the head is 54% across and 34% down the picture. */
+.hero__portrait svg {
+	position: absolute;
+	left: 54%;
+	top: 34%;
+	width: 116%;
+	transform: translate(-50%, -50%);
 }
 
 .hero__ring {
@@ -388,16 +398,15 @@
 	stroke: #b98f5a;
 }
 
-.hero__photo img {
-	position: absolute;
-	left: 50%;
-	bottom: 0;
-	width: auto;
-	max-width: none;
-	height: 92%;
-	transform: translateX(-52%);
-	-webkit-mask-image: linear-gradient(to right, #000 78%, transparent 99%);
-	mask-image: linear-gradient(to right, #000 78%, transparent 99%);
+.hero__portrait img {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	/* The arm fades out on the right. Above that the shoulder stays solid, so the rings
+	   do not show through it. */
+	-webkit-mask-image: linear-gradient(to right, #000 78%, transparent 99%), linear-gradient(#000 66%, transparent 80%);
+	mask-image: linear-gradient(to right, #000 78%, transparent 99%), linear-gradient(#000 66%, transparent 80%);
 }
 
 /* ---------- home: products built for others ---------- */

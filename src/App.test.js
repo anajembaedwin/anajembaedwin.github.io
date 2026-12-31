@@ -166,3 +166,13 @@ test("a ring has one closed line for each thread", () => {
 	// With no wave it is a plain circle, starting at the right-hand edge.
 	expect(ring(100, 0, 5, 1).startsWith("M100.0 0.0")).toBe(true);
 });
+
+test("the rings and the photo share one box, so the rings stay on the head", () => {
+	open("/");
+	const photo = screen.getByAltText(/black collarless shirt/);
+	// eslint-disable-next-line testing-library/no-node-access
+	const box = photo.parentElement;
+	expect(box).toHaveClass("hero__portrait");
+	// eslint-disable-next-line testing-library/no-node-access
+	expect(box.querySelectorAll("svg .hero__ring")).toHaveLength(3);
+});

@@ -67,12 +67,14 @@ const Homepage = () => {
 						<p>{ui.home.base}</p>
 					</div>
 					<div className="hero__photo">
-						<svg aria-hidden="true" viewBox="-310 -310 620 620">
-							<path className="hero__ring hero__ring--outer" d={OUTER} />
-							<path className="hero__ring" d={MIDDLE} />
-							<path className="hero__ring hero__ring--inner" d={INNER} />
-						</svg>
-						<img src={`${ROOT}/edwin.webp`} alt={ui.home.photoAlt} />
+						<div className="hero__portrait">
+							<svg aria-hidden="true" viewBox="-310 -310 620 620">
+								<path className="hero__ring hero__ring--outer" d={OUTER} />
+								<path className="hero__ring" d={MIDDLE} />
+								<path className="hero__ring hero__ring--inner" d={INNER} />
+							</svg>
+							<img src={`${ROOT}/edwin.webp`} alt={ui.home.photoAlt} />
+						</div>
 					</div>
 				</div>
 			</section>
