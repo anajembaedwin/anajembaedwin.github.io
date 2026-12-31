@@ -99,7 +99,7 @@ const Homepage = () => {
 									<p>{text.did}</p>
 								</div>
 								<div className="work__text">
-									<p>{text.result}</p>
+									{text.result && <p>{text.result}</p>}
 									<a href={item.url} target="_blank" rel="noreferrer">
 										{fmtText(ui.work.visit, { site: item.site })}
 									</a>

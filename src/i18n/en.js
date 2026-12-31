@@ -34,9 +34,8 @@ const en = {
 			visit: "Visit {site}",
 			items: {
 				jointearn: {
-					what: "Rewards, social and shopping platform",
-					did: "I work across the whole product, including wallets, escrow and payments.",
-					result: "The backend is the record of every user action and transaction.",
+					what: "Entertainment and shopping platform where people earn rewards",
+					did: "Built the admin portal that manages 8+ of its services in one place, with rules for who can act on wallets, escrow and payments.",
 				},
 				cruva: {
 					what: "Tool for TikTok Shop brands, then called UpTk",

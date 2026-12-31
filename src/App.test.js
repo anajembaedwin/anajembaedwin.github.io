@@ -51,6 +51,14 @@ test("the home page shows the title, the logos and the JointEarn link", () => {
 	);
 });
 
+test("work without a result line leaves no empty gap", () => {
+	open("/");
+	// eslint-disable-next-line testing-library/no-node-access
+	const lines = [...document.querySelectorAll(".work__text p")];
+	expect(lines.length).toBeGreaterThan(0);
+	lines.forEach((line) => expect(line).not.toBeEmptyDOMElement());
+});
+
 test.each(["/", "/products"])("%s shows all five products with their status and link", (page) => {
 	open(page);
 	[

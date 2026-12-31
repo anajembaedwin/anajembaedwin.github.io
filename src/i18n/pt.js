@@ -34,9 +34,8 @@ const pt = {
 			visit: "Visitar {site}",
 			items: {
 				jointearn: {
-					what: "Plataforma de recompensas, social e de compras",
-					did: "Trabalho em todo o produto, incluindo carteiras, depósitos em garantia e pagamentos.",
-					result: "O backend é o registo de cada ação e transação dos utilizadores.",
+					what: "Plataforma de entretenimento e compras onde as pessoas ganham recompensas",
+					did: "Construí o portal de administração que gere mais de 8 dos seus serviços num só lugar, com regras sobre quem pode agir em carteiras, depósitos de garantia e pagamentos.",
 				},
 				cruva: {
 					what: "Ferramenta para marcas no TikTok Shop, então chamada UpTk",

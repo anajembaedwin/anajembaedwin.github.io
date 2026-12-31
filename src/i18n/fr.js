@@ -34,9 +34,8 @@ const fr = {
 			visit: "Visiter {site}",
 			items: {
 				jointearn: {
-					what: "Plateforme de récompenses, sociale et d’achat",
-					did: "Je travaille sur tout le produit, y compris les portefeuilles, le séquestre et les paiements.",
-					result: "Le backend enregistre chaque action et chaque transaction des utilisateurs.",
+					what: "Plateforme de divertissement et d’achat où l’on gagne des récompenses",
+					did: "J’ai construit le portail d’administration qui gère plus de 8 de ses services au même endroit, avec des règles sur qui peut agir sur les portefeuilles, le séquestre et les paiements.",
 				},
 				cruva: {
 					what: "Outil pour les marques sur TikTok Shop, alors appelé UpTk",
