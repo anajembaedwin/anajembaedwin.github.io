@@ -39,9 +39,9 @@ const pt = {
 					result: "O backend é o registo de cada ação e transação dos utilizadores.",
 				},
 				cruva: {
-					what: "Mercado de comércio eletrónico, então chamado UpTk",
-					did: "Construí os ecrãs de compradores e vendedores, e os serviços por trás deles.",
-					result: "O mercado tinha mais de 2000 utilizadores e cerca de 10 000 dólares em transações por mês.",
+					what: "Ferramenta para marcas no TikTok Shop, então chamada UpTk",
+					did: "Liguei o produto ao TikTok Shop para trazer atualizações de encomendas e campanhas, e transmiti dados em direto com WebSockets.",
+					result: "Também trabalhei na redução dos custos da AWS.",
 				},
 				closecarbon: {
 					what: "Verificação de emissões de carbono",

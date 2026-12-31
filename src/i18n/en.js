@@ -39,9 +39,9 @@ const en = {
 					result: "The backend is the record of every user action and transaction.",
 				},
 				cruva: {
-					what: "E-commerce marketplace, then called UpTk",
-					did: "Built the buyer and merchant screens, and the services behind them.",
-					result: "The marketplace had 2,000+ users and about $10,000 in monthly transactions.",
+					what: "Tool for TikTok Shop brands, then called UpTk",
+					did: "Connected the product to TikTok Shop to bring in order and campaign updates, and streamed live data with WebSockets.",
+					result: "Also worked on bringing down AWS costs.",
 				},
 				closecarbon: {
 					what: "Carbon emissions verification",

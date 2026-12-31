@@ -39,9 +39,9 @@ const fr = {
 					result: "Le backend enregistre chaque action et chaque transaction des utilisateurs.",
 				},
 				cruva: {
-					what: "Place de marché en ligne, alors appelée UpTk",
-					did: "J’ai construit les écrans des acheteurs et des vendeurs, et les services derrière.",
-					result: "La place de marché comptait plus de 2 000 utilisateurs et environ 10 000 $ de transactions par mois.",
+					what: "Outil pour les marques sur TikTok Shop, alors appelé UpTk",
+					did: "J’ai connecté le produit à TikTok Shop pour récupérer les mises à jour des commandes et des campagnes, et diffusé des données en direct avec WebSockets.",
+					result: "J’ai aussi travaillé à réduire les coûts AWS.",
 				},
 				closecarbon: {
 					what: "Vérification des émissions de carbone",
