@@ -116,9 +116,33 @@ const pt = {
 			roles: {
 				lead: "Engenheiro de software principal",
 				fullstack: "Engenheiro full stack",
-				fullstackContract: "Engenheiro full stack, por contrato",
 				backend: "Programador backend",
 				inventory: "Analista de inventário",
+			},
+		},
+		contracts: {
+			title: "Contratos",
+			items: {
+				koni: {
+					role: "Programador web sénior",
+					did: "Mantenho e amplio o site em WordPress e WooCommerce de um fornecedor de têxteis e mobiliário para hotéis na Califórnia.",
+				},
+				girllead: {
+					role: "Engenheiro backend, voluntário",
+					did: "Desenhei o backend de uma organização sem fins lucrativos que reduz a desigualdade de género na tecnologia.",
+				},
+				cruva: {
+					role: "Engenheiro full stack",
+					did: "Liguei o produto ao TikTok Shop e transmiti dados em direto com WebSockets.",
+				},
+				netzence: {
+					role: "Engenheiro de software blockchain",
+					did: "Construí contratos inteligentes para a CloseCarbon e liguei-os aos dados do seu dispositivo de monitorização de emissões.",
+				},
+				eyemark: {
+					role: "Programador de software",
+					did: "Trabalhei na aplicação web onde os cidadãos acompanham os projetos do governo.",
+				},
 			},
 		},
 		own: {

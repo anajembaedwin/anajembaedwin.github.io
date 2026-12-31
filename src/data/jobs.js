@@ -1,4 +1,5 @@
 // Work history. Keep it the same as LinkedIn, which is the correct record.
+// Contract work is in contracts.js.
 //
 // Dates are "year-month". Leave "to" empty for the current job.
 // "role" is a key into "jobs.roles" in src/i18n/<language>.js.
@@ -17,11 +18,6 @@ const JOBS = [
 		company: "Maxxed Technical Systems",
 		logo: "maxxed-sq.webp",
 		roles: [{ role: "fullstack", from: "2024-09", to: "2025-07" }],
-	},
-	{
-		company: "Cruva",
-		logo: "cruva-sq.webp",
-		roles: [{ role: "fullstackContract", from: "2024-10", to: "2024-11" }],
 	},
 	{
 		company: "Palimart",

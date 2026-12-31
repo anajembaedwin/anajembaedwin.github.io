@@ -9,6 +9,7 @@ import fr from "../i18n/fr";
 import pt from "../i18n/pt";
 import WORK from "./work";
 import JOBS from "./jobs";
+import CONTRACTS from "./contracts";
 import REPOS, { TOPICS } from "./repos";
 import GAMES from "./games";
 import PRODUCTS from "./products";
@@ -53,6 +54,14 @@ test("every job has a known role, and its logo exists", () => {
 	JOBS.forEach((job) => {
 		expect(job.logo === "" || exists(`logos/${job.logo}`)).toBe(true);
 		job.roles.forEach((role) => expect(en.ui.jobs.roles[role.role]).toBeDefined());
+	});
+});
+
+test("every contract has its wording, its logo and a link", () => {
+	expect(Object.keys(en.ui.contracts.items).sort()).toEqual(CONTRACTS.map((c) => c.id).sort());
+	CONTRACTS.forEach((contract) => {
+		expect(exists(`logos/${contract.logo}`)).toBe(true);
+		expect(contract.url).toMatch(/^https:\/\//);
 	});
 });
 

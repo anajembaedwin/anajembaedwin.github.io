@@ -11,6 +11,7 @@ import { OUTER, MIDDLE, INNER } from "../site/rings";
 import INFO from "../data/user";
 import WORK from "../data/work";
 import JOBS from "../data/jobs";
+import CONTRACTS from "../data/contracts";
 import GAMES from "../data/games";
 import { useI18n, fmt, fmtText } from "../i18n";
 
@@ -24,7 +25,9 @@ const month = (text, lang, withYear) => {
 };
 
 // "Mar to Sep 2026" when both dates are in one year, otherwise both years show.
+// A date that is only a year, like "2024", shows as it is.
 const period = ({ from, to }, lang, t) => {
+	if (from.length === 4) return from;
 	const oneYear = to && from.slice(0, 4) === to.slice(0, 4);
 	return fmtText(t.range, {
 		from: month(from, lang, !oneYear),
@@ -183,7 +186,40 @@ const Homepage = () => {
 				</div>
 			</section>
 
-			<section className="band band--raised" id="products">
+			<section className="band band--raised" id="contracts">
+				<div className="wrap split">
+					<h2 className="title split__head">{ui.contracts.title}</h2>
+					<div className="split__body">
+						{CONTRACTS.map((contract) => {
+							const text = ui.contracts.items[contract.id];
+							return (
+								<article className="contract" key={contract.id}>
+									<img
+										src={`${ROOT}/logos/${contract.logo}`}
+										alt={fmtText(ui.logoAlt, { name: contract.name })}
+										width="108"
+										height="72"
+										loading="lazy"
+									/>
+									<div className="contract__text">
+										<h3>{contract.name}</h3>
+										<div className="job__role">
+											<span className="strong">{text.role}</span>
+											<span className="quiet">{period(contract, lang, ui.jobs)}</span>
+										</div>
+										<p>{text.did}</p>
+										<a href={contract.url} target="_blank" rel="noreferrer">
+											{fmtText(ui.work.visit, { site: contract.site })}
+										</a>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+				</div>
+			</section>
+
+			<section className="band" id="products">
 				<div className="wrap">
 					<div className="intro intro--row">
 						<h2 className="title">{ui.own.title}</h2>
@@ -197,7 +233,7 @@ const Homepage = () => {
 				</div>
 			</section>
 
-			<section className="band" id="games">
+			<section className="band band--raised" id="games">
 				<div className="wrap split">
 					<div className="split__head">
 						<h2 className="title">{ui.breakTime.title}</h2>

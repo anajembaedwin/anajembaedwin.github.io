@@ -51,6 +51,23 @@ test("the home page shows the title, the logos and the JointEarn link", () => {
 	);
 });
 
+test("contracts are listed once, with the right dates", () => {
+	open("/");
+	const heading = screen.getByRole("heading", { level: 2, name: "Contracts" });
+	// eslint-disable-next-line testing-library/no-node-access
+	const section = within(heading.closest("section"));
+	const names = section.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+	expect(names).toEqual(["Koni Hospitality", "GirlLEAD", "Cruva", "Netzence", "Eyemark"]);
+	expect(section.getByText("Jun 2026 to now")).toBeInTheDocument();
+	expect(section.getByText("Oct to Nov 2024")).toBeInTheDocument();
+	expect(section.getByText("2024")).toBeInTheDocument();
+	expect(section.getByText("Software Developer")).toBeInTheDocument();
+
+	// eslint-disable-next-line testing-library/no-node-access
+	const experience = within(screen.getByRole("heading", { level: 2, name: "Experience" }).closest("section"));
+	expect(experience.queryByText("Cruva")).toBeNull();
+});
+
 test("work without a result line leaves no empty gap", () => {
 	open("/");
 	// eslint-disable-next-line testing-library/no-node-access

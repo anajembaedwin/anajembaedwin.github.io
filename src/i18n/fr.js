@@ -116,9 +116,33 @@ const fr = {
 			roles: {
 				lead: "Ingénieur logiciel principal",
 				fullstack: "Ingénieur full stack",
-				fullstackContract: "Ingénieur full stack, en mission",
 				backend: "Développeur backend",
 				inventory: "Analyste des stocks",
+			},
+		},
+		contracts: {
+			title: "Contrats",
+			items: {
+				koni: {
+					role: "Développeur web senior",
+					did: "J’entretiens et je fais évoluer le site WordPress et WooCommerce d’un fournisseur de textiles et d’ameublement pour hôtels en Californie.",
+				},
+				girllead: {
+					role: "Ingénieur backend, bénévole",
+					did: "J’ai conçu le backend d’une association qui réduit l’écart entre les genres dans la technologie.",
+				},
+				cruva: {
+					role: "Ingénieur full stack",
+					did: "J’ai connecté le produit à TikTok Shop et diffusé des données en direct avec WebSockets.",
+				},
+				netzence: {
+					role: "Ingénieur logiciel blockchain",
+					did: "J’ai construit des contrats intelligents pour CloseCarbon et les ai reliés aux données de son appareil de suivi des émissions.",
+				},
+				eyemark: {
+					role: "Développeur logiciel",
+					did: "J’ai travaillé sur l’application web où les citoyens suivent les projets publics.",
+				},
 			},
 		},
 		own: {

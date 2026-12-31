@@ -116,9 +116,33 @@ const en = {
 			roles: {
 				lead: "Lead Software Engineer",
 				fullstack: "Full Stack Engineer",
-				fullstackContract: "Full Stack Engineer, contract",
 				backend: "Back End Developer",
 				inventory: "Inventory Analyst",
+			},
+		},
+		contracts: {
+			title: "Contracts",
+			items: {
+				koni: {
+					role: "Senior Web Developer",
+					did: "I look after and extend the WordPress and WooCommerce site of a hotel furnishings supplier in California.",
+				},
+				girllead: {
+					role: "Backend Engineer, volunteer",
+					did: "Designed the backend for a non-profit closing the gender gap in technology.",
+				},
+				cruva: {
+					role: "Full Stack Engineer",
+					did: "Connected the product to TikTok Shop and streamed live data with WebSockets.",
+				},
+				netzence: {
+					role: "Blockchain Software Engineer",
+					did: "Built smart contracts for CloseCarbon and connected them to data from its emissions tracking device.",
+				},
+				eyemark: {
+					role: "Software Developer",
+					did: "Worked on the web app where citizens follow government projects.",
+				},
 			},
 		},
 		own: {
